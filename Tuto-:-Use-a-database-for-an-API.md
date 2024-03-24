@@ -103,3 +103,80 @@ views:
 
 ```
 
+The schema is now ready. 
+
+Next steps are:
+- create a schema wrapper : a model
+- create an API service and route for managing the tasks, and expose them as an http route.
+
+### Create data model (js class)
+```
+nxg model tasks@tasks
+```
+
+Creates an entity class :
+![image](https://github.com/franck-yvetot/nxn-boot/assets/44170458/63dce4ac-ea20-412f-99cb-c272cfaa3214)
+
+and add it in the configuration:
+![image](https://github.com/franck-yvetot/nxn-boot/assets/44170458/c2af10a8-f383-41be-814a-188ac35fe908)
+
+
+### Create API service and route
+```
+nxg crud tasks@tasks
+nxg route tasks@tasks
+```
+
+**Creates a service class:**
+
+![image](https://github.com/franck-yvetot/nxn-boot/assets/44170458/b3101e2d-014e-4be1-bcc4-92653e84e9af)
+
+**and route class**:
+![image](https://github.com/franck-yvetot/nxn-boot/assets/44170458/5817e3a3-026c-4ccc-a46d-b2000ac9d67f)
+
+Add them to the configuration:
+ 
+```yaml
+# ---------------------
+# 
+# services components
+# 
+# ---------------------
+services:
+  load: all
+  configuration:
+    tasks_locale:
+      path: "@nxn/db/locale.service"
+      default: en
+      langs:
+        en: $ref(applications/tasks/locales/en_tasks.strings)
+    tasks_model:
+      path: "@nxn/db/db_model.service"
+      schema: $ref(applications/tasks/models/tasks.schema)
+      injections:
+        db: db
+        locale: tasks_locale
+    tasks:
+      upath: tasks@tasks
+# ---------------------
+# 
+# express routers
+# 
+# ---------------------
+routes:
+  # route default path
+  load: "*"
+  configuration:
+    tasks_route:
+      upath: tasks@tasks
+      url: /tasks/tasks
+      injections:
+        tasksSce: tasks
+# ---------------------
+# 
+# to be loaded at startup
+# 
+# ---------------------
+run:
+  load: express
+```
