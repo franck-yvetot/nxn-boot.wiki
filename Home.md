@@ -67,11 +67,12 @@ Run the sample:
 or 
 
     npm start
-![image](https://github.com/franck-yvetot/nxn-boot/assets/44170458/50eaa91c-6721-4e9e-9eba-07cdbc91b55c)
 
 You should then see :
 
 <img src="images/image-1.png" alt="Output" width="300px" />
+![image](https://github.com/franck-yvetot/nxn-boot/docs/images/image-1.png)
+
 
 The application is then up and running.. It doesnt do much right now but everything is ready.
 Have a look on the config file and you'll see sections where routes, services, run, tests anf middleware will be listed. 
