@@ -254,6 +254,8 @@ For this example, we'll use a file (that will be mounted from a secret in produc
 Add this file in the root of the project, or under /client_data/default
 
 **Use this format:**
+
+**/client_data/default/.mysql**
 ```
 MYSQL_USER: user1
 MYSQL_PWD: xxxx
