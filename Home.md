@@ -43,7 +43,7 @@ This creates following file structure:
 </style>
 <div class="row">
     <div class="column">
-        <img src="images/image.png" alt="File structure" width="270px" />
+        <img src="https://github.com/franck-yvetot/nxn-boot/blob/master/docs/images/image.png" alt="File structure" width="270px" />
     </div>
     <div class="column">
         <ul>
@@ -70,8 +70,8 @@ or
 
 You should then see :
 
-<img src="images/image-1.png" alt="Output" width="300px" />
-![image](https://github.com/franck-yvetot/nxn-boot/docs/images/image-1.png)
+<img src="https://github.com/franck-yvetot/nxn-boot/blob/master/docs/images/image-1.png" alt="Output" width="300px" />
+![image](https://github.com/franck-yvetot/nxn-boot/blob/master/docs/images/image-1.png)
 
 
 The application is then up and running.. It doesnt do much right now but everything is ready.
