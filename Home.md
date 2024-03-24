@@ -31,16 +31,6 @@ and install dependencies:
 
 This creates following file structure:
 
-<style>
-    .row {
-        display: flex;
-    }
-
-    .column {
-        flex: 1;
-        padding: 10px;
-    }
-</style>
 <div class="row">
     <div class="column">
         <img src="https://github.com/franck-yvetot/nxn-boot/blob/master/docs/images/image.png" alt="File structure" width="270px" />
@@ -71,8 +61,6 @@ or
 You should then see :
 
 <img src="https://github.com/franck-yvetot/nxn-boot/blob/master/docs/images/image-1.png" alt="Output" width="300px" />
-![image](https://github.com/franck-yvetot/nxn-boot/blob/master/docs/images/image-1.png)
-
 
 The application is then up and running.. It doesnt do much right now but everything is ready.
 Have a look on the config file and you'll see sections where routes, services, run, tests anf middleware will be listed. 
