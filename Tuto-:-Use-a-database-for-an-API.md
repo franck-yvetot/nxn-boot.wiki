@@ -199,3 +199,65 @@ run:
   load: express
 ```
 
+## Modify the route to fetch data from our crud service:
+
+open the applications/tasks/routes/tasks.routes and modify end points:
+
+NB. you'll notice that we are using a "type" javascript version thanks to jsdoc annotations.
+It is then easy to call the service using autocomplete VS Code features.
+
+```js
+       ...
+        // endpoint w/ auth
+        router.get('/', auth.authenticate(), async (req, res)=> 
+        {
+            try 
+            {
+                let user = req.user || {}
+                let list = await this.tasksSce.list(req.query,user,true);
+                res.send(list);    
+            }
+            catch(error) {
+                let message = error.message || error;
+                let code = parseInt(error.code||500, 10) || 500;
+                res.status(code).send({code,error:message});
+                debug.error(error.stack||error);
+            }    
+        });
+
+        // endpoint w/o auth
+        router.get('/:taskId', auth.authenticate(), async (req, res)=> 
+        {
+            try 
+            {
+                let user = req.user || {}
+                let record = await this.tasksSce.get(req.params.taskId,user,true);
+                res.send(record);    
+            }
+            catch(error) 
+            {
+                let message = error.message || error;
+                let code = parseInt(error.code||500, 10) || 500;
+                res.status(code).send({code,error:message});
+                debug.error(error.stack||error);
+            }    
+        });        
+```
+
+## add database credentials
+
+You can use a secret (for example in Google Secret manager) or use a file .mysql that is located in the project.
+If you choose the latter version, please make sur you have setup your gitignore file so that the credentials are not exposed in you repository.
+
+For this example, we'll use a file (that will be mounted from a secret in production server).
+
+Add this file in the root of the project, or under /client_data/default
+
+**Use this format:**
+```
+MYSQL_USER: user1
+MYSQL_PWD: xxxx
+MYSQL_DB: nxn_sample
+MYSQL_HOST: localhost
+MYSQL_POOL: true
+```
