@@ -67,6 +67,7 @@ Run the sample:
 or 
 
     npm start
+![image](https://github.com/franck-yvetot/nxn-boot/assets/44170458/50eaa91c-6721-4e9e-9eba-07cdbc91b55c)
 
 You should then see :
 
