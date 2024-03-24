@@ -111,7 +111,7 @@ Next steps are:
 
 ### Create data model (js class)
 ```
-nxg model tasks@tasks
+nxg model tasks@tasks mysql en
 ```
 
 Creates an entity class :
@@ -120,6 +120,7 @@ Creates an entity class :
 and add it in the configuration:
 ![image](https://github.com/franck-yvetot/nxn-boot/assets/44170458/c2af10a8-f383-41be-814a-188ac35fe908)
 
+NB. because we have provided the db used (mysql), it also adds a mysql db service.
 
 ### Create API service and route
 ```
@@ -134,14 +135,21 @@ nxg route tasks@tasks
 **and route class**:
 ![image](https://github.com/franck-yvetot/nxn-boot/assets/44170458/5817e3a3-026c-4ccc-a46d-b2000ac9d67f)
 
-Add them to the configuration:
+## add the database
+
+```
+nxg db mysql mysql
+```
+nb. here we request a node "mysql" to be added for database type "mysql".
+This node is added in model config.
+
+
+## Configuration result
  
+NB. we have removed previous sample configuration for simplicity.
+
+
 ```yaml
-# ---------------------
-# 
-# services components
-# 
-# ---------------------
 services:
   load: all
   configuration:
@@ -150,14 +158,24 @@ services:
       default: en
       langs:
         en: $ref(applications/tasks/locales/en_tasks.strings)
+    tasks:
+      upath: tasks@tasks
+    tasks@tasks:
+      path: "@nxn/db/mysql.service"
+      conPath: .mysql
+      description: MySql
+      log: true
     tasks_model:
       path: "@nxn/db/db_model.service"
       schema: $ref(applications/tasks/models/tasks.schema)
       injections:
-        db: db
+        db: mysql
         locale: tasks_locale
-    tasks:
-      upath: tasks@tasks
+    mysql:
+      path: "@nxn/db/mysql.service"
+      conPath: .mysql
+      description: MySql
+      log: true
 # ---------------------
 # 
 # express routers
@@ -180,3 +198,4 @@ routes:
 run:
   load: express
 ```
+
